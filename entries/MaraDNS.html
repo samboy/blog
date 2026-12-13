@@ -230,6 +230,103 @@ if(maxWidth < 480) {
 </div><div class=blog>
 <h1>MaraDNS blog</h1>
 
+<!-- `ENTRY: 2026-12-12 2026 ` -->
+<a name="BlogEntry-2026-12-12"> </a>
+<div class=blogpicx style="text-align: right">
+<img src="../pics/MaraDNS.jpg" width=224 height=126>
+</div>
+<h1>MaraDNS release 3.5.0040</h1>
+<h2>December 12, 2026</h2>
+I have released MaraDNS 3.5.0040 today. It fixes four minor security
+ bugs and has other updates.
+<a name="2026-12-12-changelog"> </a>
+<h3>Changelog</h3>
+<ul>
+<li>
+<p>AI-assisted security reports patched.
+<ol>
+<li>
+<p>One person claimed it was possible to forge DNS replies unless
+ Deadwood read all of a large UDP packet received. I cannot see how this
+ results in a real world exploit, but patched.
+</li>
+<li>
+<p>In the unusual case of having an entry of “X” in the ip4 or ip6
+ dictionary variable, a person with recursive permission could send
+ Deadwood a single packet of death.
+</li>
+<li>
+<p>A malformed upstream packet could cause Deadwood to temporarily
+ allocate one megabyte of memory.
+</li>
+<li>
+<p>We did not check the NS or AR sections of a reply for an improper
+ RFC1918 or blocklisted IP address.
+</li>
+</ol>
+</li>
+<li>
+<p>Deadwood reads uninitialized allocated memory to get entropy again,
+ but only in the version of Deadwood compiled by GCC 3.4.2 (the 32-bit
+ Windows binary) from over two decades ago. Yes, Deadwood <em>also</em>
+ uses <code>/<![if gt IE 6]>&#8203;<![endif]><wbr>dev/<![if gt IE 6]>&#8203;<![endif]><wbr>urandom</code> (<code>CryptGenRandom</code> in
+ MinGW/<![if gt IE 6]>&#8203;<![endif]><wbr>Win32) for entropy, but this gives security on systems where <code>
+CryptGenRandom</code> might not be secure.
+</li>
+<li>
+<p>Added recipe for compiling lunacy with editline support in modern
+ Linux, so we can have a GPL-free lunacy with up arrow history support.
+ Lunacy is my fork of Lua 5.1, and is the standard scripting language
+ both for this blog and for MaraDNS.
+</li>
+<li>
+<p>Win32 binary of lunacy added.
+</li>
+</ul>
+<a name="2026-12-12-the-dead-internet-theory"> </a>
+<h3>The dead internet theory</h3>
+<p>MaraDNS used to have a <a href="https://maradns.samiam.org/old-list-archive/2011-April/thread.html">small but thriving community with its then mailing list</a>. 
+These days,
+ the only community MaraDNS has are AI-generated security reports. I got
+ five security reports since the last MaraDNS release not even three
+ months ago; of those, one was a complete non issue, four have been
+ patched, and only one was of any real consequence: In the very unusual
+ case of using <code>ip4</code> (or <code>ip6</code>) to make blocklists
+ in Deadwood, anyone with recursive access to Deadwood could had sent it
+ a “packet of death” shutting down the Deadwood process.
+<p>I feel like as though I’m talking with a bunch of dead robots. My
+ frustration 15 years ago was that I was never able to monetize MaraDNS,
+ except as “resume ware”. I did get multiple job interviews and even a
+ couple of jobs in the high paying tech sector because of my work on
+ MaraDNS, even during slumps in the tech economy such as a job I briefly
+ had in the post-housing crash of the early 2010s.
+<p>These days, I just get random security reports at a level never seen
+ in the pre-AI era. These still has <em>never</em> been found a security
+ hole in any component of MaraDNS allowing remote code execution; we
+ have not even had a single remote packet of death since I started
+ getting robot generated security reports about a year ago.
+<p>The dead Internet theory is a thing: MaraDNS has not had a meaningful
+ community for <em>years</em>, and I’m making interacting with AI robots
+ in my MaraDNS work these days.
+<a name="2026-12-12-looking-forward"> </a>
+<h3>Looking forward</h3>
+<p>MaraDNS is in deep freeze: the main updates will be security updates.
+ While MaraDNS is remarkably secure (there has <em>never</em> been an
+ attack stronger than remote denial of service found), AI assisted
+ reviewers are able to find many more security bugs than they could in
+ the pre-AI days, so there’s a pretty good chance I will need to make
+ more security patches as other bugs are found by AI.
+
+
+<p>
+
+</div>
+
+<div class=GitBlogNav><i>Go to: 
+<a href="#GitBlogTop">Top</a>
+ - 
+<a href="#GitBlogIndex">Index</a></i></div>
+<div class=blog>
 <!-- `ENTRY: 2026-11-24 2026 ` -->
 <a name="BlogEntry-2026-11-24"> </a>
 <!-- `ENTRY: 2026-11-08 2026 ` -->
@@ -18359,6 +18456,7 @@ not post your comment (with or without editing)</i>
 <a name="BlogEntry-20101224"> </a>
 <!-- `FOOTER` -->
 <a name="GitBlogIndex"> </a><h1>Blog index</h1>
+<a href="#BlogEntry-2026-12-12">MaraDNS release 3.5.0040 (2026-12-12)</a></br>
 <a href="#BlogEntry-2026-09-26">MaraDNS release 3.5.0039 (2026-09-26)</a></br>
 <a href="#BlogEntry-2026-09-01">Another MaraDNS bugfix (2026-09-01)</a></br>
 <a href="#BlogEntry-2026-08-24">MaraDNS bugfix (2026-08-24)</a></br>

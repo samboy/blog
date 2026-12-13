@@ -237,6 +237,103 @@ if(maxWidth < 480) {
 </div><div class=blog>
 <h1>Sam Trenholme’s blog</h1>
 
+<!-- `ENTRY: 2026-12-12 2026 ` -->
+<a name="BlogEntry-2026-12-12"> </a>
+<div class=blogpicx style="text-align: right">
+<img src="pics/MaraDNS.jpg" width=224 height=126>
+</div>
+<h1>MaraDNS release 3.5.0040</h1>
+<h2>December 12, 2026</h2>
+I have released MaraDNS 3.5.0040 today. It fixes four minor security
+ bugs and has other updates.
+<a name="2026-12-12-changelog"> </a>
+<h3>Changelog</h3>
+<ul>
+<li>
+<p>AI-assisted security reports patched.
+<ol>
+<li>
+<p>One person claimed it was possible to forge DNS replies unless
+ Deadwood read all of a large UDP packet received. I cannot see how this
+ results in a real world exploit, but patched.
+</li>
+<li>
+<p>In the unusual case of having an entry of “X” in the ip4 or ip6
+ dictionary variable, a person with recursive permission could send
+ Deadwood a single packet of death.
+</li>
+<li>
+<p>A malformed upstream packet could cause Deadwood to temporarily
+ allocate one megabyte of memory.
+</li>
+<li>
+<p>We did not check the NS or AR sections of a reply for an improper
+ RFC1918 or blocklisted IP address.
+</li>
+</ol>
+</li>
+<li>
+<p>Deadwood reads uninitialized allocated memory to get entropy again,
+ but only in the version of Deadwood compiled by GCC 3.4.2 (the 32-bit
+ Windows binary) from over two decades ago. Yes, Deadwood <em>also</em>
+ uses <code>/<![if gt IE 6]>&#8203;<![endif]><wbr>dev/<![if gt IE 6]>&#8203;<![endif]><wbr>urandom</code> (<code>CryptGenRandom</code> in
+ MinGW/<![if gt IE 6]>&#8203;<![endif]><wbr>Win32) for entropy, but this gives security on systems where <code>
+CryptGenRandom</code> might not be secure.
+</li>
+<li>
+<p>Added recipe for compiling lunacy with editline support in modern
+ Linux, so we can have a GPL-free lunacy with up arrow history support.
+ Lunacy is my fork of Lua 5.1, and is the standard scripting language
+ both for this blog and for MaraDNS.
+</li>
+<li>
+<p>Win32 binary of lunacy added.
+</li>
+</ul>
+<a name="2026-12-12-the-dead-internet-theory"> </a>
+<h3>The dead internet theory</h3>
+<p>MaraDNS used to have a <a href="https://maradns.samiam.org/old-list-archive/2011-April/thread.html">small but thriving community with its then mailing list</a>. 
+These days,
+ the only community MaraDNS has are AI-generated security reports. I got
+ five security reports since the last MaraDNS release not even three
+ months ago; of those, one was a complete non issue, four have been
+ patched, and only one was of any real consequence: In the very unusual
+ case of using <code>ip4</code> (or <code>ip6</code>) to make blocklists
+ in Deadwood, anyone with recursive access to Deadwood could had sent it
+ a “packet of death” shutting down the Deadwood process.
+<p>I feel like as though I’m talking with a bunch of dead robots. My
+ frustration 15 years ago was that I was never able to monetize MaraDNS,
+ except as “resume ware”. I did get multiple job interviews and even a
+ couple of jobs in the high paying tech sector because of my work on
+ MaraDNS, even during slumps in the tech economy such as a job I briefly
+ had in the post-housing crash of the early 2010s.
+<p>These days, I just get random security reports at a level never seen
+ in the pre-AI era. These still has <em>never</em> been found a security
+ hole in any component of MaraDNS allowing remote code execution; we
+ have not even had a single remote packet of death since I started
+ getting robot generated security reports about a year ago.
+<p>The dead Internet theory is a thing: MaraDNS has not had a meaningful
+ community for <em>years</em>, and I’m making interacting with AI robots
+ in my MaraDNS work these days.
+<a name="2026-12-12-looking-forward"> </a>
+<h3>Looking forward</h3>
+<p>MaraDNS is in deep freeze: the main updates will be security updates.
+ While MaraDNS is remarkably secure (there has <em>never</em> been an
+ attack stronger than remote denial of service found), AI assisted
+ reviewers are able to find many more security bugs than they could in
+ the pre-AI days, so there’s a pretty good chance I will need to make
+ more security patches as other bugs are found by AI.
+
+
+<p>
+
+</div>
+
+<div class=GitBlogNav><i>Go to: 
+<a href="#GitBlogTop">Top</a>
+ - 
+<a href="#GitBlogIndex">Index</a></i></div>
+<div class=blog>
 <!-- `ENTRY: 2026-11-24 2026 ` -->
 <a name="BlogEntry-2026-11-24"> </a>
 <div class=blogpicx style="text-align: right">
@@ -698,83 +795,13 @@ that
 
 </div>
 
-<div class=GitBlogNav><i>Go to: 
-<a href="#GitBlogTop">Top</a>
- - 
-<a href="#GitBlogIndex">Index</a></i></div>
-<div class=blog>
-<!-- `ENTRY: 2026-10-02 2026 ` -->
-<a name="BlogEntry-2026-10-02"> </a>
-<div class=blogpicx style="text-align: right">
-<img src="pics/blog-fire.jpg" width=224 height=126>
-</div>
-<h1>Sex and marriage</h1>
-<h2>October 2, 2026</h2>
-I discuss the left-wing media’s attacks in traditional marriage, and
- the “Cornell 7” sex scandal.
-<a name="2026-10-02-traditional-wives"> </a>
-<h3>Traditional wives</h3>
-<p>My first marriage was a traditional marriage: I worked and paid all
- of the bills while my wife took care of our baby. That in mind, I am a
- great supporter of the “Trad wife” lifestyle.
-<p>The left wing media doesn’t support this lifestyle: The New York
- Times posted a hit piece about <a href="AI/2026-09-24-AntiTradWifeNYT.html">one former Trad Wife who divorced her husband</a>, 
-implying that
- traditional marriages do not work out. New York Magazine went further,
- and used <a href="AI/2026-10-02-AntiTradWifeNymag.html">this New York Times piece and some other examples to make the case traditional marriages can’t  work</a>.
-<p>Never mind that, while it was a challenging marriage, I stayed with
- my wife, faithful to her (and, yes, the sex was fantastic) until her
- untimely death from cancer.
-<p>We are in a fertility collapse right now. People who follow this
- left-wing agenda promoted by the New York Times and New York Magazine,
- an agenda which discourages conservative traditional families, will
- tend to not have children. People who ignore or fight back against this
- left-wing agenda will have more children, and show their families a
- world view encouraging a traditional marriage where the man brings the
- bacon home while the woman raises the children, leading to there being
- more traditional families.
-<a name="2026-10-02-the-cornell-7"> </a>
-<h3>The Cornell 7</h3>
-<p>I should comment on the Cornell 7 case. For people who haven’t heard
- the news, <a href="AI/2026-09-30-BBCcornell.html">here is a BBC  summary</a> 
-and <a href="AI/2026-10-01-Ayers.html">here is a well written summary of the actual legal documents which have been made public</a>. 
-The radical left is following their agenda here: Since any sex
- that is consensual goes, they have to pound on the “rape” drum when
- deeply immoral and vile sex like this happens. However, in this case,
- whether or not the actual sex is consensual is a side show.
-<p>As someone who has never had sex outside of a lifetime monogamous
- commitment, asking a woman who likes you to not only have sex with you,
- but your friend too, is a vile and immoral act. Having more guys enter
- the scene, even if she consented, is even more disgusting. And sharing
- about it on a group chat is hateful and disrespectful towards women. A
- gentleman never “kisses and tells”—if he does something immoral like
- that, which he shouldn’t, he at least should do it discreetly 1-on-1
- with the lady in question, and have the decency to not tell anyone what
- happened to protect the girl’s honor.
-<p>The details of the case are very messy, and “Jane Doe” should had
- shut them down as soon as they talked about perversions such as
- threesomes. Doe just having sex with the guy she liked without other
- men being involved would had been <em>less</em> immoral, but I doubt he
- was on the track to marrying her.
-<p>The good news is that it appears Jane Doe is doing OK. If the
- identity which Internet sleuths dug up is really her, not only is she a
- very beautiful woman, she now has a boyfriend who loves him; they post
- pictures together on Instagram and it would seem he took her on a nice
- vacation to Europe. I hope she marries this man, I hope he doesn’t hold
- what happened against her, and I hope till death do they part, making
- beautiful children together.
-
-
-<p>
-
-</div>
-
 <div class=GitBlogNav><i>
-<a href="entries/2026-09-26.html">Older entries</a>
+<a href="entries/2026-10-02.html">Older entries</a>
 </i></div>
 <div class=blog>
 <!-- `FOOTER` -->
 <a name="GitBlogIndex"> </a><h1>Blog index</h1>
+<a href="entries/2026-12-12.html">MaraDNS release 3.5.0040 (2026-12-12)</a></br>
 <a href="entries/2026-11-24.html">Text adventures (2026-11-24)</a></br>
 <a href="entries/2026-11-08.html">The Roland JP-08 (2026-11-08)</a></br>
 <a href="entries/2026-11-05.html">Blue Tsunami (2026-11-05)</a></br>
