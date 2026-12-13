@@ -69,8 +69,9 @@ These days,
 <p>These days, I just get random security reports at a level never seen
  in the pre-AI era. These still has <em>never</em> been found a security
  hole in any component of MaraDNS allowing remote code execution; we
- have not even had a single remote packet of death since I started
- getting robot generated security reports about a year ago.
+ have not even had a single remote packet of death in MaraDNS’s (or
+ Deadwood’s) default configuration since I started getting robot
+ generated security reports about a year ago.
 <p>The dead Internet theory is a thing: MaraDNS has not had a meaningful
  community for <em>years</em>, and I’m making interacting with AI robots
  in my MaraDNS work these days.
