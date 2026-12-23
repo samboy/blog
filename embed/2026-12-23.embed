@@ -52,12 +52,11 @@ never</em> been found in MaraDNS or Deadwood, and it’s been over 25
 <a name="2026-12-23-dead-internet-again"> </a>
 <h3>Dead internet again</h3>
 <p>The dead internet strikes MaraDNS yet again. <a href="https://github.com/samboy/MaraDNS/discussions/140">There</a> 
-w<a href="https://github.com/samboy/MaraDNS/discussions/141">ere</a> 
-a <a href="https://github.com/samboy/MaraDNS/discussions/142">number</a> 
-of <a href="https://github.com/samboy/MaraDNS/discussions/143">discussions</a> 
-made <a href="https://github.com/samboy/MaraDNS/discussions/144">about</a> 
-MaraDNS (actually, Deadwood) by AI bots, where the answers
- were also provided by other AI bots.
+were a <a href="https://github.com/samboy/MaraDNS/discussions/141">number</a> 
+of <a href="https://github.com/samboy/MaraDNS/discussions/142">discussions</a> 
+made <a href="https://github.com/samboy/MaraDNS/discussions/143">about</a> 
+MaraDNS (actually, Deadwood) <a href="https://github.com/samboy/MaraDNS/discussions/144">by AI bots</a>, 
+where the answers were provided by other AI bots.
 <p>To address the issues brought up: As a general rule, MaraDNS and
  Deadwood only follow RFC1035. Questions about issues in relation to to
  newer RFCs are mostly answered with “MaraDNS/<![if gt IE 6]>&#8203;<![endif]><wbr>Deadwood doesn’t implement
