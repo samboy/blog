@@ -1,0 +1,77 @@
+<div class=blogpicx style="text-align: right">
+<img src="pics/MaraDNS.jpg" width=224 height=126>
+</div>
+<h1>MaraDNS release 3.5.0041</h1>
+<h2>December 23, 2026</h2>
+Two days ago, on December 21, I release MaraDNS 3.5.0041.
+<a name="2026-12-23-changelog"> </a>
+<h3>Changelog</h3>
+<ul>
+<li>
+<p>AI-assisted security reports patched.
+<ol>
+<li>
+<p>Make sure upstream CD bit is set to 0
+</li>
+<li>
+<p>Make sure TCP upstream connections are closed (denial of service but
+ only if DNS-over-TCP is enabled)
+</li>
+<li>
+<p>Make sure TCP <code>send</code> parameter is initialized (denial of
+ service but only if DNS-over-TCP is enabled)
+</li>
+</ol>
+</li>
+</ul>
+<a name="2026-12-23-notes"> </a>
+<h3>Notes</h3>
+<p>This is the last time I will make a MaraDNS release out of band over
+ a “packet of death” denial of service which happens only when
+ DNS-over-TCP is enabled. DNS-over-TCP should not be used, or if it must
+ be used, it should be firewalled so only trusted IPs have access to TCP
+ port 53.
+<p>The current plan is to make MaraDNS releases twice a year: On March
+ 12 and September 12. The only time I will make a release another time
+ is when:
+<ul>
+<li>
+<p>A remote code execution exploit is found. A bug like this has <em>
+never</em> been found in MaraDNS or Deadwood, and it’s been over 25
+ years.
+</li>
+<li>
+<p>A remote “packet of death” denial of service, but only if Deadwood’s
+ DNS-over-TCP is disabled (Deadwood’s default behavior), is found. Only
+ three remote denial of services have been found in MaraDNS or Deadwood,
+ and only two of them worked in a default configuration (it requires an
+ unusual configuration to exploit Deadwood’s only non-TCP remote packet
+ of death denial of service).
+</li>
+</ul>
+<a name="2026-12-23-dead-internet-again"> </a>
+<h3>Dead internet again</h3>
+<p>The dead internet strikes MaraDNS yet again. <a href="https://github.com/samboy/MaraDNS/discussions/140">There were</a> 
+a <a href="https://github.com/samboy/MaraDNS/discussions/142">number</a> 
+of <a href="https://github.com/samboy/MaraDNS/discussions/143">discussions</a> 
+made <a href="https://github.com/samboy/MaraDNS/discussions/144">about</a> 
+by AI bots, where the answers were also provided by other AI
+ bots.
+<p>To address the issues brought up: As a general rule, MaraDNS and
+ Deadwood only follow RFC1035. Questions about issues in relation to to
+ newer RFCs are mostly answered with “MaraDNS/<![if gt IE 6]>&#8203;<![endif]><wbr>Deadwood doesn’t implement
+ that RFC”.
+<a name="2026-12-23-what-now"> </a>
+<h3>What now</h3>
+<p>The only updates done to MaraDNS and Deadwood are security patches.
+ MaraDNS’s next release should be on March 12, 2027. The only way a
+ release would be done more quickly is if another “packet of death” (or
+ any remote code execution—something never found with MaraDNS/<![if gt IE 6]>&#8203;<![endif]><wbr>Deadwood)
+ is found, but “packet of death” attacks done if DNS-over-TCP is enabled
+ no longer merit an out of bound release.
+
+
+<p>
+
+</div>
+

@@ -237,6 +237,90 @@ if(maxWidth < 480) {
 </div><div class=blog>
 <h1>Sam Trenholme’s blog</h1>
 
+<!-- `ENTRY: 2026-12-23 2026 ` -->
+<a name="BlogEntry-2026-12-23"> </a>
+<div class=blogpicx style="text-align: right">
+<img src="pics/MaraDNS.jpg" width=224 height=126>
+</div>
+<h1>MaraDNS release 3.5.0041</h1>
+<h2>December 23, 2026</h2>
+Two days ago, on December 21, I release MaraDNS 3.5.0041.
+<a name="2026-12-23-changelog"> </a>
+<h3>Changelog</h3>
+<ul>
+<li>
+<p>AI-assisted security reports patched.
+<ol>
+<li>
+<p>Make sure upstream CD bit is set to 0
+</li>
+<li>
+<p>Make sure TCP upstream connections are closed (denial of service but
+ only if DNS-over-TCP is enabled)
+</li>
+<li>
+<p>Make sure TCP <code>send</code> parameter is initialized (denial of
+ service but only if DNS-over-TCP is enabled)
+</li>
+</ol>
+</li>
+</ul>
+<a name="2026-12-23-notes"> </a>
+<h3>Notes</h3>
+<p>This is the last time I will make a MaraDNS release out of band over
+ a “packet of death” denial of service which happens only when
+ DNS-over-TCP is enabled. DNS-over-TCP should not be used, or if it must
+ be used, it should be firewalled so only trusted IPs have access to TCP
+ port 53.
+<p>The current plan is to make MaraDNS releases twice a year: On March
+ 12 and September 12. The only time I will make a release another time
+ is when:
+<ul>
+<li>
+<p>A remote code execution exploit is found. A bug like this has <em>
+never</em> been found in MaraDNS or Deadwood, and it’s been over 25
+ years.
+</li>
+<li>
+<p>A remote “packet of death” denial of service, but only if Deadwood’s
+ DNS-over-TCP is disabled (Deadwood’s default behavior), is found. Only
+ three remote denial of services have been found in MaraDNS or Deadwood,
+ and only two of them worked in a default configuration (it requires an
+ unusual configuration to exploit Deadwood’s only non-TCP remote packet
+ of death denial of service).
+</li>
+</ul>
+<a name="2026-12-23-dead-internet-again"> </a>
+<h3>Dead internet again</h3>
+<p>The dead internet strikes MaraDNS yet again. <a href="https://github.com/samboy/MaraDNS/discussions/140">There were</a> 
+a <a href="https://github.com/samboy/MaraDNS/discussions/142">number</a> 
+of <a href="https://github.com/samboy/MaraDNS/discussions/143">discussions</a> 
+made <a href="https://github.com/samboy/MaraDNS/discussions/144">about</a> 
+by AI bots, where the answers were also provided by other AI
+ bots.
+<p>To address the issues brought up: As a general rule, MaraDNS and
+ Deadwood only follow RFC1035. Questions about issues in relation to to
+ newer RFCs are mostly answered with “MaraDNS/<![if gt IE 6]>&#8203;<![endif]><wbr>Deadwood doesn’t implement
+ that RFC”.
+<a name="2026-12-23-what-now"> </a>
+<h3>What now</h3>
+<p>The only updates done to MaraDNS and Deadwood are security patches.
+ MaraDNS’s next release should be on March 12, 2027. The only way a
+ release would be done more quickly is if another “packet of death” (or
+ any remote code execution—something never found with MaraDNS/<![if gt IE 6]>&#8203;<![endif]><wbr>Deadwood)
+ is found, but “packet of death” attacks done if DNS-over-TCP is enabled
+ no longer merit an out of bound release.
+
+
+<p>
+
+</div>
+
+<div class=GitBlogNav><i>Go to: 
+<a href="#GitBlogTop">Top</a>
+ - 
+<a href="#GitBlogIndex">Index</a></i></div>
+<div class=blog>
 <!-- `ENTRY: 2026-12-12 2026 ` -->
 <a name="BlogEntry-2026-12-12"> </a>
 <div class=blogpicx style="text-align: right">
@@ -698,110 +782,13 @@ announcing the album, as well as a <a href="https://www.progarchives.com/album.a
 
 </div>
 
-<div class=GitBlogNav><i>Go to: 
-<a href="#GitBlogTop">Top</a>
- - 
-<a href="#GitBlogIndex">Index</a></i></div>
-<div class=blog>
-<!-- `ENTRY: 2026-10-06 2026 ` -->
-<a name="BlogEntry-2026-10-06"> </a>
-<div class=blogpicx style="text-align: right">
-<img src="pics/PalmCloudsBW.jpg" width=224 height=126>
-</div>
-<h1>Round up</h1>
-<h2>October 6, 2026</h2>
-I discuss various topics in today’s blog.
-<a name="2026-10-06-chess-puzzle"> </a>
-<h3>Chess puzzle</h3>
-<p>In the following position, White has an overwhelming advantage.
- Indeed, there are two ways White can deliver mate in only two moves:
-<p><div class=chessDiagram8 translate="no"><div></div> <div></div> <div></div> <div></div> <div></div> <div>b</div> <div></div> <div></div> <div></div> <div></div> <div></div> <div></div> <div>p</div> <div>p</div> <div>p</div> <div></div> <div>B</div> <div></div> <div></div> <div>p</div> <div></div> <div></div> <div>k</div> <div></div> <div></div> <div></div> <div></div> <div>Q</div> <div></div> <div></div> <div></div> <div></div> <div></div> <div>P</div> <div></div> <div></div> <div></div> <div></div> <div></div> <div></div> <div></div> <div>P</div> <div></div> <div></div> <div></div> <div></div> <div>N</div> <div></div> <div></div> <div></div> <div></div> <div></div> <div></div> <div>P</div> <div></div> <div>P</div> <div></div> <div></div> <div></div> <div></div> <div></div> <div>R</div> <div>K</div> <div></div> </div>
-<!-- FEN: 5b2/4ppp1/B2p2k1/3Q4/1P6/1P4N1/5P1P/5RK1 -->
-<script> if(maxWidth < 480) { elements = document.querySelectorAll('.chessDiagram8'); i = elements.length - 1; elements[i].style.width = boardSize + 'px'; elements[i].style.height = boardSize + 'px'; elements[i].style.fontSize = pieceWidth + 'px'; }</script> <em>White to move and
- mate in two</em>
-<p>Find both ways to deliver mate in two. Solution below.
-<a name="2026-10-06-bill-phillips-workout-plan"> </a>
-<h3>Bill Phillips’ workout plan</h3>
-<p>Here are links to Bill Phillips’ current workout plan, which is the
- template I use for my workout:
-<ul>
-<li>
-<p><a href="https://billphillipsdotcom.wordpress.com/2015/01/05/a-new-look-at-bill-phillips-upper-body-workout/">Upper body workout</a>
-</li>
-<li>
-<p><a href="https://billphillipsdotcom.wordpress.com/2015/01/07/a-new-look-at-bill-phillips-lower-body-workout/">Lower body workout</a>
-</li>
-</ul>
-<a name="2026-10-06-traditional-wives"> </a>
-<h3>Traditional wives</h3>
-<p>I lamented in my <a href="archive.html#BlogEntry-2026-10-02">last blog</a> 
-that the
- radical left doesn’t like traditional wives. Most women I know want to
- marry a man who she can start a family with, and that includes women
- who have slept with over 100 men. <em>Women want marriage and family,</em>
- so why is the left wing press <a href="AI/2026-10-02-AntiTradWifeNymag.html">publishing articles discouraging  marriage</a>?
-<p>Here’s one <a href="AI/2026-10-06-Bower.html">article</a>, 
-which
- looks at consent and why we need more than consent to determine whether
- a given sex act is OK; it looks at how a woman is treated overall by
- someone affects how she views sex with them.
-<p>There’s a quote <a href="AI/2026-10-06-Bower.html">there</a> 
-that
- explains some of the left-wing dislike of traditional marriages:
-<blockquote>
-<p>a husband who believes, often with the backing of a church that
- teaches wifely submission, that sex is his right and her duty, and who
- treats her like a servant in the rest of their life too. It isn’t the
- commitment that makes the difference. It’s the degree to which he sees
- her as a person or as property.
-</blockquote>
-<p>Let’s look at what scripture has to say. Let’s go to that part of
- Ephesians which the radical left hates:
-<blockquote>
-<p>Wives, be submissive to your own husbands, as to the Lord. For the
- husband is the head of the wife, and Christ also is the head of the
- church, being himself the savior of the body. But as the church is
- subject to Christ, so let the wives also be to their own husbands in
- everything.
-</blockquote>
-<p>Women don’t like being treated as slaves obviously, and Paul who
- wrote this passage agrees. The above scripture continues:
-<blockquote>
-<p>Husbands, love your wives, even as Christ also loved the church, and
- gave himself up for it; that he might sanctify it, having cleansed it
- by the washing of water with the word, that he might present the church
- to himself gloriously, not having spot or wrinkle or any such thing;
- but that it should be holy and without blemish. Even so husbands also
- ought to love their own wives as their own bodies. He who loves his own
- wife loves himself.
-</blockquote>
-<p>If men aren’t doing their side of the deal where wives are led by
- their husbands, that is not a marriage following Christian principles.
- Since some men don’t follow both sides of the bargain where the husband
- is in charge, people are understandably turned off by traditional
- marriage.
-<a name="2026-10-06-solution-to-mating-puzzle"> </a>
-<h3>Solution to mating puzzle</h3>
-<ul>
-<li>
-<p>1. Qf5+ Kh6 2. Qh5#
-</li>
-<li>
-<p>1. Qh5+ Kf6 2. Qf5#
-</li>
-</ul>
-
-
-<p>
-
-</div>
-
 <div class=GitBlogNav><i>
-<a href="entries/2026-10-02.html">Older entries</a>
+<a href="entries/2026-10-06.html">Older entries</a>
 </i></div>
 <div class=blog>
 <!-- `FOOTER` -->
 <a name="GitBlogIndex"> </a><h1>Blog index</h1>
+<a href="entries/2026-12-23.html">MaraDNS release 3.5.0041 (2026-12-23)</a></br>
 <a href="entries/2026-12-12.html">MaraDNS release 3.5.0040 (2026-12-12)</a></br>
 <a href="entries/2026-11-24.html">Text adventures (2026-11-24)</a></br>
 <a href="entries/2026-11-08.html">The Roland JP-08 (2026-11-08)</a></br>
