@@ -368,7 +368,9 @@ count = 0
 repeat
 doBreak = true
 doContinue = false
-  for fileName in sPairs(fileList,function(a,b) return b<a end) do
+-- b>a here (not b<a) because it’s better to have the entries first to last,
+-- not last to first
+  for fileName in sPairs(fileList,function(a,b) return b>a end) do
     -- Get the date for the blog from the filename
     local date=fileName:gsub(".*(%d%d%d%d%-?%d%d%-?%d%d).*","%1")
     local link = "BlogEntry-" .. date
