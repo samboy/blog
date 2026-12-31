@@ -52,4 +52,5 @@ single quotes or arrows: @~>
 
 (quoted text is double quoted)
 
+Also, HTML comments: @~# This is a hidden comment #~@
 

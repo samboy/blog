@@ -764,6 +764,9 @@ function processIDetc(l)
   l = l:gsub("%@%~%'",'&rsquo;') -- it@~'s → it’s
   l = l:gsub('%@%~%>','&rarr;') -- @-> becomes →
   l = l:gsub('%@%~%&gt%;','&rarr;') -- @-> becomes → (post-processed)
+  -- Allow HTML comments in markdown (@~# Some comment #~@)
+  l = l:gsub('%@%~%#','<!-- ')
+  l = l:gsub('%#%~%@',' -->')
   -- Break long words, except in <pre> tags (the CSS will add scrollbars
   -- to long lines in <pre> blocks as needed)
   if not globalInPre then
