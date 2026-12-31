@@ -1,0 +1,90 @@
+<div class=blogpicx style="text-align: right">
+<img src="pics/MontyHall.jpg" width=224 height=126>
+</div>
+<h1>Monty Hall: Part 3</h1>
+<h2>December 30, 2026</h2>
+In this blog, I look at the Monty Hall problem again. In my <a href="blog:2026-12-29">previous blog</a>, 
+I defined the problem and briefly mentioned the
+ solution. Now, I will explain the solution
+<a name="2026-12-30-monty-hall"> </a>
+<h3>Monty Hall</h3>
+<p>The game is this: There are three doors. Behind one of the doors is a
+ prize, such as a car.
+<p>The game is played as follows:
+<ul>
+<li>
+<p>The player chooses a door.
+</li>
+<li>
+<p>Monty Hall, the host, opens up another door without the prize. Monty
+ Hall must always open a second door, he must always open a door with
+ nothing behind it, and the door must not be the same door the player
+ chose.
+</li>
+</ul>
+<p>At this point, the player may choose to either switch doors, or keep
+ her initial choice of door.
+<a name="2026-12-30-the-answer"> </a>
+<h3>The answer</h3>
+<p>The player should always switch. If the player does not switch, she
+ has a 33% chance to win the car. If she does switch, she has a 67%
+ chance to win the car.
+<p>This is unintuitive. Here’s one explanation which might make sense:
+ Let’s suppose the player selected door #1. Now, there are three
+ possibilities:
+<ul>
+<li>
+<p>The prize is behind door one. The door opened showing nothing will be
+ either door two or door three.
+</li>
+<li>
+<p>The prize is behind door two. The door opened showing nothing will be
+ door three.
+</li>
+<li>
+<p>The prize is behind door three. The door opened showing nothing will
+ be door two.
+</li>
+</ul>
+<p>All three of these are equally likely. Since the second possibility
+ and the third possibility both have the player win if they switch
+ doors, the player is twice as likely to win (67%) if they switch than
+ if they remain with the first door they chose.
+<a name="2026-12-30-another-explanation"> </a>
+<h3>Another explanation</h3>
+<p>I will try another explanation just in case the first explanation
+ isn’t clear.
+<p>Let us suppose that, instead of three doors, there are 10 doors, 9
+ empty, one with a car behind it. Now, the game is played like this:
+<ul>
+<li>
+<p>The player chooses one of the 10 doors
+</li>
+<li>
+<p>Monty Hall, knowing which door has the car behind it, opens up eight
+ doors without the car behind it, e.g. the contestant chooses door three
+ and now Monty opens up doors one, two, four, five, six, <em>eight</em>,
+ nine, and ten. Note that door seven <em>wasn’t</em> chosen, simply
+ because it had the prize behind it.
+</li>
+<li>
+<p>Monty Hall now lets the player choose whether they will guess that
+ the prize is behind the door she chose (e.g. door three), or is behind
+ the one other door Monty left unopened (door seven in this example).
+</li>
+<li>
+<p>It’s much more likely the prize is behind door seven than door three.
+</li>
+</ul>
+<p>It makes a lot more sense to switch than to stay on the door
+ initially picked in this bigger example.
+<a name="2026-12-30-computer-simulation"> </a>
+<h3>Computer simulation</h3>
+<p>I have made a computer simulation of the Monty Hall puzzle, which I
+ will show and describe in a future blog entry.
+
+
+<p>
+
+</div>
+
